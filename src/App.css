@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap');
+
+:root {
+  --neon-pink: #ff006e;
+  --neon-orange: #ff5400;
+  --glow-yellow: #ffbe0b;
+  --deep-purple: #1a0033;
+  --space-dark: #090012;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Orbitron', sans-serif;
+  background: radial-gradient(circle at top, var(--deep-purple), var(--space-dark) 70%);
+  color: white;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  z-index: 1000;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  max-width: 100%;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-size: 14px;
+  transition: 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  color: var(--neon-orange);
+  text-shadow: 0 0 10px var(--neon-orange),
+               0 0 20px var(--neon-orange);
+}
+
+section {
+  min-height: 100vh;
+  padding: 120px 80px 60px 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#welcome {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+}
+
+.welcome-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.animated-text {
+  font-size: 4rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  background: linear-gradient(90deg, var(--neon-orange), var(--neon-pink), var(--glow-yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 
+      0 0 10px var(--neon-orange),
+      0 0 20px var(--neon-pink),
+      0 0 40px rgba(255, 0, 110, 0.6);
+  animation: glowText 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowText {
+  from {
+    text-shadow: 
+      0 0 10px var(--neon-orange),
+      0 0 20px var(--neon-pink);
+  }
+  to {
+    text-shadow: 
+      0 0 20px var(--neon-orange),
+      0 0 40px var(--neon-pink),
+      0 0 60px var(--glow-yellow);
+  }
+}
+
+.subtitle {
+  margin-top: 20px;
+  font-size: 1.3rem;
+  color: var(--glow-yellow);
+  letter-spacing: 2px;
+}
+
+h2 {
+  font-size: 2rem;
+  letter-spacing: 3px;
+  color: var(--neon-orange);
+  text-shadow: 0 0 15px var(--neon-orange);
+  margin-bottom: 30px;
+}
+
+p {
+  line-height: 1.8;
+  color: #ddd;
+}
+
+.section-card {
+  background: linear-gradient(145deg, rgba(255, 0, 110, 0.1), rgba(255, 84, 0, 0.1));
+  border: 1px solid rgba(255, 84, 0, 0.3);
+  padding: 30px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  transition: 0.4s ease;
+}
+
+.section-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px var(--neon-orange);
+}
+
+#contact {
+  min-height: 100vh;
+  padding-top: 120px;
+  padding-bottom: 120px;
+  box-sizing: border-box;
+}
+
+.contact-form {
+  width: 400px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+}
+
+.contact-form input {
+  padding: 12px;
+  margin-bottom: 15px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--neon-pink);
+  color: white;
+  border-radius: 6px;
+  outline: none;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.contact-form input:focus {
+  box-shadow: 0 0 15px var(--neon-pink);
+}
+
+.contact-form button {
+  padding: 12px;
+  border: none;
+  background: linear-gradient(90deg, var(--neon-orange), var(--neon-pink));
+  color: white;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.contact-form button:hover {
+  box-shadow: 0 0 20px var(--neon-orange),
+              0 0 40px var(--neon-pink);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 1024px) {
+  .nav-links {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 120px 30px 60px 30px;
+  }
+
+  .animated-text {
+    font-size: 2.5rem;
+  }
+
+  .contact-form {
+    width: 100%;
+  }
+}
